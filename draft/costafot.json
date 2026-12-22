@@ -3,7 +3,7 @@
  "joined": "2017-01-31",
  "followers": 27,
  "following": 11,
- "contributions": 1422,
+ "contributions": 1424,
  "prs": 73,
  "issues": 17,
  "reviews": 0,
@@ -41,7 +41,7 @@
   "Sep": 532,
   "Oct": 114,
   "Nov": 103,
-  "Dec": 181
+  "Dec": 183
  },
  "new_repos": 43,
  "new_repo_stars": 31,
@@ -167,7 +167,7 @@
  "top_repos": [
   [
    "CostaFot/costafotiadis.com",
-   246,
+   247,
    0
   ],
   [
@@ -216,44 +216,55 @@
    7
   ]
  ],
- "commits_read": 1280,
+ "first_active": "2026-02-16",
+ "own_star_only": [
+  [
+   "omarchy-inappropriate-clippy",
+   199
+  ]
+ ],
+ "website": [
+  "costafotiadis.com",
+  247
+ ],
+ "commits_read": 1281,
+ "not_read_to_the_end": [],
  "robot_commits": {
   "backup: weekly clap counts snapshot": 9,
   "chore: update clap counts": 94
  },
  "commits_github_does_not_count": 385,
  "hours": {
-  "0": 134,
-  "1": 110,
-  "2": 114,
-  "3": 70,
+  "0": 130,
+  "1": 109,
+  "2": 111,
+  "3": 67,
   "4": 26,
-  "5": 4,
+  "5": 3,
   "7": 2,
-  "8": 2,
-  "9": 5,
+  "9": 4,
   "10": 17,
-  "11": 20,
+  "11": 13,
   "12": 12,
-  "13": 24,
-  "14": 51,
-  "15": 29,
-  "16": 54,
-  "17": 44,
-  "18": 65,
-  "19": 66,
-  "20": 97,
-  "21": 80,
-  "22": 116,
-  "23": 138
+  "13": 23,
+  "14": 46,
+  "15": 23,
+  "16": 45,
+  "17": 40,
+  "18": 61,
+  "19": 60,
+  "20": 91,
+  "21": 73,
+  "22": 107,
+  "23": 128
  },
  "offsets": {
   "+0300": 949,
   "+0100": 34,
-  "+0200": 297
+  "+0200": 298
  },
- "midnight_to_5": 454,
- "nine_to_noon": 42,
+ "midnight_to_5": 443,
+ "nine_to_noon": 34,
  "messages": {
   "mention_readme": 155,
   "say_fix": 65,
@@ -281,11 +292,11 @@
    ".",
    "lol",
    "fix",
-   "Oops",
-   "docs",
+   "loll",
    "prep",
-   "init",
-   "loll"
+   "docs",
+   "Oops",
+   "init"
   ]
  },
  "juggled": [
