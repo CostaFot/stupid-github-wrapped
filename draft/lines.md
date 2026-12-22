@@ -35,12 +35,12 @@ for people the others miss: nothing all year, hardly anything, far too much.
 | 40 | 18 | 100+ contributions | {total}. We asked around. Nobody noticed shit. | {total}. We asked around. Nobody noticed a thing. | keep |
 | 41 | 19 | 30+ days in a row | {streak} days in a row. Blink twice if the repo is making you do this. | same | keep |
 | 42 | 20 | one month is 35% of the year or more, 100+ contributions | {share}% of your year happened in {month}. Whatever you were avoiding, it's still there. It has called twice. | same | keep |
-| 43 |  | no contributions at all | 0 contributions. We rang the hospitals. We rang the fucking morgue. | 0 contributions. We rang the hospitals. We rang the morgue. | |
-| 44 |  | 1 to 50 contributions | {total} all year. That's one every {pace}. Glaciers have overtaken you, you lazy shit. | {total} all year. That's one every {pace}. Glaciers have overtaken you. | |
-| 45 |  | 3,000+ contributions | {total}. That's {pace} a day, every day. Has anyone told your family where the fuck you are? | {total}. That's {pace} a day, every day. Has anyone told your family where you are? | |
-| 46 |  | 1,000+ followers | {followers} followers. They all watched you do this and nobody called a doctor. | same | |
-| 47 |  | 30+ days without a contribution | You vanished for {silence} days. Your repos had already split up your stuff. | same | |
-| 48 |  | account 10+ years old, 50 contributions or fewer | This account is {years} years old. If it was a dog, we'd be having a very hard conversation. | same | |
+| 43 |  | no contributions at all | 0 contributions. We rang the hospitals. We rang the fucking morgue. | 0 contributions. We rang the hospitals. We rang the morgue. | keep |
+| 44 |  | 1 to 50 contributions | {total} all year. That's one every {pace}. Glaciers have overtaken you, you lazy shit. | {total} all year. That's one every {pace}. Glaciers have overtaken you. | keep |
+| 45 |  | 3,000+ contributions | {total}. That's {pace} a day, every day. Has anyone told your family where the fuck you are? | {total}. That's {pace} a day, every day. Has anyone told your family where you are? | keep |
+| 46 |  | 1,000+ followers | {followers} followers. They all watched you do this and nobody called a doctor. | same | keep |
+| 47 |  | 30+ days without a contribution | You vanished for {silence} days. Your repos had already split up your stuff. | same | keep |
+| 48 |  | account 10+ years old, 50 contributions or fewer | This account is {years} years old. If it was a dog, we'd be having a very hard conversation. | same | keep |
 
 ## First batch: too polite
 
