@@ -16,8 +16,10 @@ drafts of the jokes and the share images.
 ## Layout
 
 - `draft/stats.py USER > user.json`: the facts, from the GitHub API through the `gh`
-  login, in about 15 seconds. Commits made by scheduled jobs are left out; commits made
+  login, in about 8 seconds. Commits made by scheduled jobs are left out; commits made
   with an email that isn't on the account are kept, in the user's own repos.
+- `draft/stats.py USER --light`: one call to GitHub instead of about 8, for when the
+  allowance runs low. No commits or stargazers, so lines 25, 26, 28 to 32 and 36 can't fire.
 - `draft/lines.md`: the joke lines, numbered, with Costa's verdicts and a clean version of
   each. Numbers are never reused. `jokes.py` reads the words from here.
 - `draft/jokes.py user.json`: five of the lines that are true of that person, at random.
@@ -30,9 +32,12 @@ drafts of the jokes and the share images.
 - The cards are still tied to Costa: his username is typed into all five, "stuff" and its
   17 into the gallery, three repo names and epitaphs into the graveyard. Undoing that is
   COS-448, after the report.
-- `stats.py` reads at most 1,000 commits from one repo, so huge accounts such as torvalds
-  take under 30 seconds. `not_read_to_the_end` names the repos it cut short, and `jokes.py`
-  then skips every line that counts commits, because the count would be wrong.
+- Everyone shares one GitHub token with 5,000 calls an hour (no login, COS-447), so calls
+  matter: `stats.py` prints how many it made. Count them there, because GitHub's own counter
+  at `/rate_limit` jumps around.
+- Someone with over 1,000 commits in one repo or 5,000 in total, such as torvalds, gets
+  `too_many_commits` and none of the facts about commits. `jokes.py` skips a line when its
+  facts aren't there.
 - The drawings so far are our own. Whether to use Pepe or other memes is still open
   (COS-441).
 
@@ -43,5 +48,5 @@ Issues go in the Linear project **stupid-github-wrapped** (team COS), label `lab
 
 What to do next, and what waits for what, is on the board and only there. Read the whole
 issue first and move it to in progress before starting, so two sessions don't take the
-same one. The name (COS-443) and how pages and hosting work (COS-447) are Costa's
-decisions: research them and suggest, don't pick.
+same one. The name (COS-443) is Costa's decision: research it and suggest, don't pick. How
+pages and hosting work is decided, and written down in a comment on COS-446.

@@ -27,8 +27,8 @@ def day(iso, weekday=False):
 
 def fits(D):
     """{line number: what goes in its { }}, for the lines that are true of this person."""
-    year, total, new, read = D["days_so_far"], D["contributions"], D["new_repos"], D["commits_read"]
-    m, out = D["messages"], {}
+    year, total, new = D["days_so_far"], D["contributions"], D["new_repos"]
+    out = {}
     joined = date.fromisoformat(D["joined"])
     age = (date.today() - joined).days / 365.25
     top = D["busiest_days"][0]
@@ -39,8 +39,8 @@ def fits(D):
 
     add(23, total and D["first_active"][5:7] != "01" and joined.year < int(top["date"][:4]), date=lambda: day(D["first_active"]))
     add(24, new >= 5 and D["new_repos_zero_stars"] > new / 2, zero=lambda: f"All {new} of your" if D["new_repos_zero_stars"] == new else f"{D['new_repos_zero_stars']} of your {new}")
-    add(25, D["new_repos_self_starred"] >= 3, stars=lambda: D["new_repo_stars"], self=lambda: D["new_repos_self_starred"])
-    own = D["own_star_only"]
+    add(25, D.get("new_repos_self_starred", 0) >= 3, stars=lambda: D["new_repo_stars"], self=lambda: D["new_repos_self_starred"])
+    own = D.get("own_star_only")
     add(26, own and own[0][1] >= 50, commits=lambda: count(own[0][1], "commit"), repo=lambda: own[0][0])
     dead = D["one_day_wonders"]
     add(27, len(dead) >= 3, dead=lambda: len(dead), pick=lambda: random.choice(dead))
@@ -68,8 +68,9 @@ def fits(D):
     add(47, total and D["longest_silence"] >= max(30, late + 1), silence=lambda: D["longest_silence"])
     add(48, age >= 10 and total <= 50, years=lambda: int(age))
 
-    # These count commits, so they're only true if every commit was read.
-    if read >= 20 and not D["not_read_to_the_end"]:
+    # These count commits, and stats.py only prints the commits when it read every one.
+    read, m = D.get("commits_read", 0), D.get("messages")
+    if read >= 20:
         said = [(msg, n) for msg, n in m["repeats"] if n >= 10 and len(msg) <= 40 and not re.match(r"initial commit|merge |bump |revert |.*(@|https?:)", msg, re.I)]
         add(28, said, commits=lambda: count(said[0][1], "commit"), message=lambda: said[0][0])
         short = m["shortest"][0]
