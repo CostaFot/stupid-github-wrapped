@@ -1,0 +1,305 @@
+{
+ "user": "CostaFot",
+ "joined": "2017-01-31",
+ "followers": 27,
+ "following": 11,
+ "contributions": 1422,
+ "prs": 73,
+ "issues": 17,
+ "reviews": 0,
+ "days_so_far": 356,
+ "active_days": 186,
+ "longest_streak": 76,
+ "longest_silence": 46,
+ "weekend_pct": 41,
+ "busiest_days": [
+  {
+   "date": "2026-08-29",
+   "contributionCount": 70,
+   "weekday": 6
+  },
+  {
+   "date": "2026-12-20",
+   "contributionCount": 69,
+   "weekday": 0
+  },
+  {
+   "date": "2026-09-02",
+   "contributionCount": 64,
+   "weekday": 3
+  }
+ ],
+ "months": {
+  "Jan": 0,
+  "Feb": 5,
+  "Mar": 12,
+  "Apr": 32,
+  "May": 7,
+  "Jun": 92,
+  "Jul": 43,
+  "Aug": 301,
+  "Sep": 532,
+  "Oct": 114,
+  "Nov": 103,
+  "Dec": 181
+ },
+ "new_repos": 43,
+ "new_repo_stars": 31,
+ "new_repos_zero_stars": 32,
+ "new_repos_self_starred": 7,
+ "no_description": 32,
+ "languages": [
+  [
+   "Python",
+   7
+  ],
+  [
+   null,
+   6
+  ],
+  [
+   "JavaScript",
+   6
+  ],
+  [
+   "Kotlin",
+   5
+  ],
+  [
+   "C#",
+   4
+  ],
+  [
+   "QML",
+   3
+  ],
+  [
+   "TypeScript",
+   3
+  ],
+  [
+   "Shell",
+   2
+  ],
+  [
+   "Astro",
+   2
+  ],
+  [
+   "PowerShell",
+   2
+  ],
+  [
+   "Batchfile",
+   1
+  ],
+  [
+   "HTML",
+   1
+  ],
+  [
+   "AutoHotkey",
+   1
+  ]
+ ],
+ "one_day_wonders": [
+  [
+   "kotlin-toolchain-sample",
+   "2026-11-23",
+   0
+  ],
+  [
+   "claude-inappropriate-clippy",
+   "2026-10-15",
+   0
+  ],
+  [
+   "bb-plugin-diff-editor",
+   "2026-09-12",
+   0
+  ],
+  [
+   "vpn-extension",
+   "2026-08-15",
+   0
+  ],
+  [
+   "flagstone",
+   "2026-08-15",
+   0
+  ],
+  [
+   "chrome-bookmark-sidebar",
+   "2026-04-13",
+   0
+  ],
+  [
+   "KMPClock",
+   "2026-04-05",
+   2
+  ],
+  [
+   "hub-pilot",
+   "2026-04-01",
+   0
+  ],
+  [
+   "windows-clock",
+   "2026-03-29",
+   0
+  ],
+  [
+   "windows-rice",
+   "2026-03-28",
+   0
+  ],
+  [
+   "fear-and-greed-android-widget",
+   "2026-03-26",
+   0
+  ],
+  [
+   "repo-template",
+   "2026-03-26",
+   0
+  ]
+ ],
+ "top_repos": [
+  [
+   "CostaFot/costafotiadis.com",
+   246,
+   0
+  ],
+  [
+   "CostaFot/omarchy-inappropriate-clippy",
+   199,
+   1
+  ],
+  [
+   "CostaFot/apk-stream",
+   75,
+   0
+  ],
+  [
+   "CostaFot/deckard",
+   61,
+   0
+  ],
+  [
+   "CostaFot/omarchy-android-dev",
+   61,
+   4
+  ],
+  [
+   "CostaFot/omarchy-yeet",
+   39,
+   1
+  ],
+  [
+   "CostaFot/bb-plugin-vcs-widget",
+   35,
+   1
+  ],
+  [
+   "CostaFot/things",
+   35,
+   0
+  ],
+  [
+   "CostaFot/claps",
+   34,
+   0
+  ],
+  [
+   "CostaFot/omarchy-markets",
+   31,
+   7
+  ]
+ ],
+ "commits_read": 1280,
+ "robot_commits": {
+  "backup: weekly clap counts snapshot": 9,
+  "chore: update clap counts": 94
+ },
+ "commits_github_does_not_count": 385,
+ "hours": {
+  "0": 134,
+  "1": 110,
+  "2": 114,
+  "3": 70,
+  "4": 26,
+  "5": 4,
+  "7": 2,
+  "8": 2,
+  "9": 5,
+  "10": 17,
+  "11": 20,
+  "12": 12,
+  "13": 24,
+  "14": 51,
+  "15": 29,
+  "16": 54,
+  "17": 44,
+  "18": 65,
+  "19": 66,
+  "20": 97,
+  "21": 80,
+  "22": 116,
+  "23": 138
+ },
+ "offsets": {
+  "+0300": 949,
+  "+0100": 34,
+  "+0200": 297
+ },
+ "midnight_to_5": 454,
+ "nine_to_noon": 42,
+ "messages": {
+  "mention_readme": 155,
+  "say_fix": 65,
+  "revert": 2,
+  "longest_subject": 4787,
+  "repeats": [
+   [
+    "updates",
+    51
+   ],
+   [
+    "Initial commit",
+    23
+   ],
+   [
+    "stuff",
+    17
+   ],
+   [
+    "bot things",
+    13
+   ]
+  ],
+  "shortest": [
+   ".",
+   "lol",
+   "fix",
+   "Oops",
+   "docs",
+   "prep",
+   "init",
+   "loll"
+  ]
+ },
+ "juggled": [
+  "2026-09-06",
+  [
+   "AdbExtension",
+   "MarketExtension",
+   "claps-api",
+   "costafotiadis.com",
+   "deckard",
+   "omarchy-android-dev",
+   "omarchy-inappropriate-clippy",
+   "omarchy-markets",
+   "omarchy-vrr-status"
+  ]
+ ]
+}

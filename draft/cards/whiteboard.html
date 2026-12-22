@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&display=block">
+<style>*{margin:0}body{width:1200px;height:675px;overflow:hidden;background:#aeb4b9}svg{display:block;font-family:"Caveat Brush"}</style>
+<svg id="s" viewBox="0 0 1200 675" width="1200" height="675"><defs>
+<filter id="w" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fdfefe"/><stop offset=".55" stop-color="#f1f4f5"/><stop offset="1" stop-color="#fbfcfc"/></linearGradient></defs>
+<rect x="14" y="14" width="1172" height="647" rx="12" fill="#d5dade" stroke="#7f878d" stroke-width="3"/><rect x="28" y="28" width="1144" height="606" rx="4" fill="url(#b)" stroke="#9aa2a8" stroke-width="2"/>
+<text x="66" y="98" font-size="60" fill="#1c1f24">when does CostaFot write code?</text>
+<g id="g" filter="url(#w)" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+<g id="t" fill="#1c1f24" font-size="27" text-anchor="middle"></g>
+<g filter="url(#w)" fill="none" stroke="#d1262c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M282 394Q262 440 252 488M237 468L251 491L271 474"/><path id="ring"/></g>
+<g fill="#d1262c" font-size="38"><text x="170" y="330">9 to noon: <tspan id="am"></tspan> commits.</text><text x="170" y="370">all year.</text><text x="700" y="166">after midnight: <tspan id="pm"></tspan>.</text><text x="700" y="208">you can tell which ones.</text></g>
+<text x="66" y="622" font-size="28" fill="#1f7a3f">CostaFot’s stupid GitHub wrapped, 2026</text><text x="1136" y="622" font-size="28" fill="#1f7a3f" text-anchor="end">want yours?</text>
+<g><rect x="860" y="640" width="120" height="16" rx="7" fill="#d1262c"/><rect x="850" y="640" width="28" height="16" rx="5" fill="#8d1519"/><rect x="996" y="641" width="112" height="16" rx="7" fill="#2450b8"/></g></svg>
+<script src="../out/data.js"></script><script>
+const H=D.hours,o=[...Array(24)].map((_,i)=>(i+6)%24),x0=74,w=44.5,base=556,k=300/Math.max(...o.map(h=>H[h]||0));let g='',t='';
+o.forEach((h,i)=>{const v=(H[h]||0)*k,x=x0+i*w+6,W=w-12,c=h<5?'#d1262c':'#2450b8';if(v>2){let d='';for(let y=base-4;y>base-v+8;y-=9)d+=`M${x+3} ${y}L${x+W-3} ${Math.max(y-9,base-v+4)}`;g+=`<path d="M${x} ${base}V${base-v}H${x+W}V${base}" stroke="${c}" stroke-width="4.5"/><path d="${d}" stroke="${c}" stroke-width="3" opacity=".7"/>`}
+if(i%3==0)t+=`<text x="${x+W/2}" y="586">${h==0?'midnight':h==12?'noon':h<12?h+'am':h-12+'pm'}</text>`});
+g+=`<path d="M62 ${base+2}H1144" stroke="#1c1f24" stroke-width="5"/>`;document.getElementById('g').innerHTML=g;document.getElementById('t').innerHTML=t;
+const s=a=>a.reduce((n,h)=>n+(H[h]||0),0);am.textContent=s([9,10,11]);pm.textContent=s([0,1,2,3,4]);
+</script>

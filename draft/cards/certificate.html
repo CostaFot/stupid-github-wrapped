@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Pinyon+Script&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=block">
+<style>*{margin:0}body{width:1200px;height:675px;overflow:hidden;background:#d9ebe4}svg{display:block}</style>
+<svg viewBox="0 0 1200 675" width="1200" height="675" text-anchor="middle" font-family="Old Standard TT" fill="#17324d">
+<g id="ro" fill="none" stroke="#7fb8a8" stroke-width=".8" opacity=".55"></g><g id="bo" fill="none" stroke="#2b6b73" stroke-width="1.1"></g>
+<rect x="62" y="62" width="1076" height="551" fill="none" stroke="#17324d" stroke-width="3"/>
+<text x="600" y="148" font-family="UnifrakturCook" font-size="78">Certificate of Participation</text>
+<text x="600" y="196" font-size="27" font-style="italic">awarded, with some hesitation, to</text>
+<text x="600" y="306" font-family="Pinyon Script" font-size="128" fill="#8a1f2d">CostaFot</text><path d="M330 330H870" stroke="#17324d" stroke-width="1.5"/>
+<text x="600" y="382" font-size="37">for making <tspan font-weight="700" id="c"></tspan> contributions to GitHub in 2026,</text><text x="600" y="430" font-size="37">after which the world is broadly the same.</text>
+<g><path d="M130 544H400M800 544H1070" stroke="#17324d" stroke-width="1.5"/><text x="265" y="534" font-family="Pinyon Script" font-size="46">git blame</text><text x="265" y="572" font-size="20">Head of Awards</text><text x="935" y="534" font-family="Pinyon Script" font-size="46">want yours?</text><text x="935" y="572" font-size="20">CostaFot’s stupid GitHub wrapped, 2026</text></g>
+<g transform="translate(600 530)"><path d="M-34 30L-52 112L-22 94L-4 118L4 40ZM34 30L52 112L22 94L4 118L-4 40Z" fill="#8a1f2d" stroke="#5d121d" stroke-width="2"/><path id="seal" fill="#dba92f" stroke="#9a7013" stroke-width="2.5"/><circle r="51" fill="none" stroke="#9a7013" stroke-width="2"/><g fill="#5c4206" font-weight="700"><text y="-3" font-size="16.5">WELL DONE</text><text y="25" font-size="30" font-style="italic" font-weight="400">ish</text></g></g></svg>
+<script src="../out/data.js"></script><script>
+c.textContent=D.contributions.toLocaleString('en-GB');let p='';for(let k=0;k<26;k++){let d='';for(let i=0;i<=360;i+=3){const a=i*Math.PI/180,r=70+k*8+26*Math.sin(9*a+k*.32);d+=(i?'L':'M')+(600+r*1.9*Math.cos(a)).toFixed(1)+' '+(330+r*Math.sin(a)).toFixed(1)}p+=`<path d="${d}"/>`}ro.innerHTML=p;
+let b='';for(let k=0;k<7;k++){const f=(len,m)=>{let d='';for(let s=0;s<=len;s+=3)d+=(s?'L':'M')+m(s,17*Math.sin(s*Math.PI/27+k*Math.PI/7)*(k%2?1:-1));return`<path d="${d}"/>`};b+=f(1140,(s,v)=>`${30+s} ${(37+v).toFixed(1)}`)+f(1140,(s,v)=>`${30+s} ${(638+v).toFixed(1)}`)+f(615,(s,v)=>`${(37+v).toFixed(1)} ${30+s}`)+f(615,(s,v)=>`${(1163+v).toFixed(1)} ${30+s}`)}bo.innerHTML=b;
+let q='';for(let i=0;i<48;i++){const a=i*Math.PI/24,r=i%2?63:72;q+=(i?'L':'M')+(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)}seal.setAttribute('d',q+'Z');
+</script>
