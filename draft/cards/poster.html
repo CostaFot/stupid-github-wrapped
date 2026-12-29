@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=League+Gothic&display=block">
+<style>*{margin:0}body{width:1200px;height:675px;overflow:hidden}svg{display:block}</style>
+<svg viewBox="0 0 1200 675" width="1200" height="675"><defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="2" seed="21"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+<path id="star" d="M0-19L5.6-6.6L19-5.6L8.6 3.4L12 17L0 9.6L-12 17L-8.6 3.4L-19-5.6L-5.6-6.6Z"/>
+<g id="frog"><path d="M-80-98C-94-190-84-232-58-246H58C84-232 94-190 80-98Z" fill="#c9453a"/><path d="M-88-268C-94-304-84-326-64-338C-72-372-52-390-34-388C-16-386-8-372-9-352H9C8-372 16-386 34-388C52-390 72-372 64-338C84-326 94-304 88-268C80-226-80-226-88-268Z" fill="#8fae3a"/></g>
+<g id="legs"><path d="M-98-92L92 0M98-92L-92 0" stroke="#000" stroke-width="25"/><path d="M-98-92L92 0M98-92L-92 0" stroke="#e8b56d" stroke-width="11"/><path d="M-112-110H112V-86H-112Z" fill="#0f5c63"/></g>
+<g id="back"><path d="M-120-256H-104V-92H-120ZM104-256H120V-92H104Z" fill="#e8b56d"/><path d="M-138-166H-96V-150H-138ZM96-166H138V-150H96Z" fill="#e8b56d"/><path d="M-126-250Q0-242 126-250V-152Q0-144-126-152Z" fill="#0f5c63"/></g>
+</defs>
+<rect width="1200" height="675" fill="#f7b521"/><path d="M1010-20H1080L1196 600H894Z" fill="#fff3c4"/>
+<path d="M0 540H1200V675H0Z" fill="#d9532c"/><ellipse cx="1045" cy="596" rx="150" ry="26" fill="#ffd9a0"/>
+<g id="s" stroke-linecap="round" stroke-linejoin="round"></g>
+<g id="t" text-anchor="middle"></g>
+<rect y="627" width="1200" height="48" fill="#1b1016"/><g font-family="League Gothic" font-size="29" letter-spacing="1" fill="#fff3c4"><text x="40" y="661" id="foot"></text><text x="1160" y="661" text-anchor="end">want yours?</text></g></svg>
+<script src="../out/data.js"></script><script>
+const $=i=>document.getElementById(i),U=D.user.replace(/&/g,'&amp;').replace(/</g,'&lt;'),X=[155,452,749,1045],Y=604,n=D.new_repos_self_starred;
+// shrink a text until it fits, so long usernames stay on the chair
+const fit=(e,w)=>{const l=e.getComputedTextLength();if(l>w)e.setAttribute('font-size',e.getAttribute('font-size')*w/l)};
+const hats=[
+ // writer: beret and a pencil
+ '<path d="M-36-396L-40-408" fill="none"/><path d="M-86-344C-100-376-66-400-34-397C2-394 24-374 16-350C-12-330-60-328-86-344Z" fill="#1d2b52"/><path d="M60-330L112-372L122-360L70-318L54-314Z" fill="#ffd52e"/>',
+ // director: cap on backwards and a megaphone
+ '<path d="M-74-318C-78-352-50-366 0-366S78-352 74-318Q0-304-74-318Z" fill="#2450b8"/><path d="M0-366V-314" fill="none" stroke-width="4"/><path d="M-52-318Q0-326 52-318Q58-284 0-280Q-58-284-52-318Z" fill="#173685"/><path d="M84-296L104-318L166-350L176-288L112-288Z" fill="#f2efe6"/><path d="M98-236Q134-256 130-300" fill="none" stroke="#000" stroke-width="29"/><path d="M98-236Q134-256 130-300" fill="none" stroke="#8fae3a" stroke-width="15"/>',
+ // star: one gold star on the head for each repo they starred themselves
+ [[0,-318],[-46,-306],[46,-306],[-36,-362],[36,-362],[-22,-276],[24,-274],[-66,-280],[66,-278]].slice(0,n).map(([x,y],i)=>`<use href="#star" x="0" y="0" transform="translate(${x} ${y}) rotate(${[-8,12,-14,10,-6,16,-10,8,-12][i]})" fill="#ffd52e" stroke-width="5"/>`).join('')];
+$('s').innerHTML=X.map((x,i)=>`<g transform="translate(${x} ${Y})" filter="url(#w)" stroke="#000" stroke-width="7"><use href="#legs"/>${i<3?'<use href="#frog"/>'+hats[i]:''}<use href="#back"/>${i<3?'':
+ // reviewer: cobweb across the corner, and its owner
+ '<g fill="none" stroke="#fff" stroke-width="2.5"><path d="M122-154L-34-160M122-154L-6-184M122-154L44-202M122-154L98-204M122-154L122-206"/><path d="M92-155Q92-162 97-161Q98-170 107-169Q108-175 117-174Q118-178 122-177M56-156Q58-168 66-167Q70-182 87-177Q92-188 111-182Q115-190 122-190M14-158Q18-176 30-175Q38-198 62-190Q74-206 103-195"/></g><path d="M62-146V-126" stroke-width="2.5"/><path d="M62-120L50-128M62-120L48-119M62-120L51-110M62-120L74-128M62-120L76-119M62-120L73-110" stroke-width="2.5"/><circle cx="62" cy="-120" r="4.5"/>'}</g>`).join('');
+$('t').innerHTML=`<text x="600" y="52" font-family="League Gothic" font-size="40" letter-spacing="2" fill="#1b1016" id="pre">${U} presents ${D.new_repos} new repos</text>`
+ +`<g font-family="Shrikhand" transform="rotate(-2 600 130)">${[...Array(10)].map((_,i)=>`<text class="ti" x="${609-i}" y="${167-i}" font-size="112" fill="#8d1519" stroke="#8d1519" stroke-width="5">Reviewed by nobody</text>`).join('')}<text class="ti" x="598" y="156" font-size="112" fill="#fff3c4" stroke="#1b1016" stroke-width="10" paint-order="stroke" stroke-linejoin="round">Reviewed by nobody</text></g>`
+ +X.map((x,i)=>`<g transform="translate(${x} ${Y})" font-family="League Gothic" fill="#fff3c4"><text y="${i==2?-219:-214}" font-size="${i==2?25:28}" letter-spacing="1.5" >${['WRITTEN BY','DIRECTED BY','STARRED BY','REVIEWED BY'][i]}</text>${i<3?`<text class="nm" y="${i==2?-183:-170}" font-size="${i==2?38:46}" fill="#ffd52e" font-family="Shrikhand">${U}</text>`:''}${i==2?`<text y="-159" font-size="23" letter-spacing="1">(${n} times)</text>`:''}</g>`).join('');
+$('foot').textContent=`${D.user}’s stupid GitHub wrapped, 2026`;
+Promise.all(['112px Shrikhand','40px "League Gothic"'].map(f=>document.fonts.load(f))).then(()=>{document.querySelectorAll('.nm').forEach(e=>fit(e,212));document.querySelectorAll('.ti').forEach(e=>fit(e,1090));fit($('pre'),1100);fit($('foot'),900)});
+</script>
