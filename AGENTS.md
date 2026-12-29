@@ -31,7 +31,7 @@ open to anyone who has the address.
   login, in about 8 seconds. Commits made by scheduled jobs are left out; commits made
   with an email that isn't on the account are kept, in the user's own repos.
 - `draft/stats.py USER --light`: one call to GitHub instead of about 8, for when the
-  allowance runs low. No commits or stargazers, so lines 25, 26, 28 to 32 and 36 can't fire.
+  allowance runs low. No commits or stars, so lines 25, 26, 28 to 32 and 36 can't fire.
 - `draft/lines.md`: the joke lines, numbered, with Costa's verdicts and a clean version of
   each. Numbers are never reused. `jokes.py` reads the words from here.
 - `draft/jokes.py user.json`: five of the lines that are true of that person, at random.
@@ -61,8 +61,10 @@ open to anyone who has the address.
   goes live by itself in about a minute. There is no staging.
 - The bucket is called `pages`. Its keys reach the service as references
   (`${{pages.ACCESS_KEY_ID}}` and so on), so nobody has to copy them.
-- Costa sets `GH_TOKEN` himself: a GitHub token that can only read public data. Without it the
-  site opens but can't make anyone new. Never print it.
+- `GH_TOKEN` is Costa's: a fine-grained token for public repositories with no permissions and no
+  expiry. Without it the site opens but can't make anyone new. Never print it. It gets refused
+  things the `gh` login here is allowed, such as who starred a repo, so try a new question to
+  GitHub on the live site too.
 - To try the container here: `podman build -t wrapped .`
 
 ## Board

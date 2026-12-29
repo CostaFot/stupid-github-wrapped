@@ -2,7 +2,7 @@
 """Pull a public GitHub user's year and print the facts the jokes run on.
 
     ./stats.py CostaFot > costafot.json
-    ./stats.py CostaFot --light          one call to GitHub, no commits or stargazers
+    ./stats.py CostaFot --light          one call to GitHub, no commits or stars
 
 Uses the `gh` login for API access and drops anything from a private repo. Everyone's
 wrapped comes out of the same 5,000 calls an hour, so it prints how many it made.
@@ -50,7 +50,7 @@ def ask_all(parts, each):
 Q = """query($u:String!,$f:DateTime!,$t:DateTime!){user(login:$u){id login createdAt websiteUrl followers{totalCount} following{totalCount}
  contributionsCollection(from:$f,to:$t){totalPullRequestContributions totalIssueContributions totalPullRequestReviewContributions
   contributionCalendar{totalContributions weeks{contributionDays{date contributionCount weekday}}}
-  commitContributionsByRepository(maxRepositories:100){repository{name isPrivate stargazerCount homepageUrl owner{login}} contributions{totalCount}}}
+  commitContributionsByRepository(maxRepositories:100){repository{name isPrivate createdAt stargazerCount homepageUrl owner{login}} contributions{totalCount}}}
  repositories(first:100,ownerAffiliations:OWNER,privacy:PUBLIC,orderBy:{field:CREATED_AT,direction:DESC}){nodes{name isFork createdAt pushedAt stargazerCount description primaryLanguage{name}}}}}"""
 u = gh(Q, "-f", "u=" + user, "-f", f"f={YEAR}-01-01T00:00:00Z", "-f", f"t={YEAR}-12-31T23:59:59Z")["user"]
 c = u["contributionsCollection"]
@@ -83,21 +83,16 @@ stars = {(r["repository"]["owner"]["login"], r["repository"]["name"]): r["reposi
 repos = {(r["repository"]["owner"]["login"], r["repository"]["name"]) for r in c["commitContributionsByRepository"] if not r["repository"]["isPrivate"]}
 repos = sorted(repos | {(u["login"], r["name"]) for r in new})
 everyone = {(o, n) for o, n in repos if o == u["login"] and stars.get((o, n), 0) < POPULAR}
-starred = {(u["login"], r["name"]) for r in new if r["stargazerCount"]} | {(u["login"], r["repository"]["name"]) for r in mine if r["repository"]["stargazerCount"] == 1}
 too_many = [r["repository"]["name"] for r in c["commitContributionsByRepository"] if not r["repository"]["isPrivate"] and r["contributions"]["totalCount"] > REPO]
-commits, gazers = None, {}
+commits = None
 
 
-def part(i, commits=True, after=None):
-    """What to ask about one repo: a page of its commits, who starred it, or both."""
+def part(i, after=None):
+    """What to ask about one repo: a page of its commits."""
     o, n = repos[i]
     whose = "" if (o, n) in everyone else f',author:{{id:"{u["id"]}"}}'
     page = f',after:"{after}"' if after else ""
-    want = "name isFork isPrivate"
-    if (o, n) in starred and not after:
-        want += " stargazers(first:100){nodes{login}}"
-    if commits:
-        want += f""" defaultBranchRef{{target{{...on Commit{{history(first:100{page},since:"{YEAR}-01-01T00:00:00Z",until:"{YEAR}-12-31T23:59:59Z"{whose}){{
+    want = f"""name isFork isPrivate defaultBranchRef{{target{{...on Commit{{history(first:100{page},since:"{YEAR}-01-01T00:00:00Z",until:"{YEAR}-12-31T23:59:59Z"{whose}){{
  totalCount pageInfo{{endCursor}} nodes{{oid message committedViaWeb author{{date name user{{login}}}}}}}}}}}}}}"""
     return f'r{i}_{(after or "0").split()[-1]}:repository(owner:"{o}",name:"{n}"){{{want}}}'
 
@@ -112,12 +107,26 @@ def read(jobs):
     return found
 
 
-if not light and too_many:
-    gazers = ask_all([part(i, commits=False) for i, r in enumerate(repos) if r in starred], 20)
-    gazers = {r["name"]: r["stargazers"]["nodes"] for r in gazers.values()}
-elif not light:
+def own_stars(made):
+    """Which of these repos of theirs, {name: when it was made}, the user starred, and whether
+    that's all of them. GitHub only says who starred a repo to someone who can write to it, so
+    this reads what the user starred, newest first, back to when the oldest repo was made. A
+    page is a call, so it gives up after ten."""
+    found, after = set(), "null"
+    for _ in range(10 if made else 0):
+        page = gh(f"""{{user(login:"{u["login"]}"){{starredRepositories(first:100,after:{after},orderBy:{{field:STARRED_AT,direction:DESC}}){{
+ pageInfo{{hasNextPage endCursor}} edges{{starredAt node{{name owner{{login}}}}}}}}}}}}""")["user"]["starredRepositories"]
+        found |= {e["node"]["name"] for e in page["edges"] if e["node"]["owner"]["login"] == u["login"]} & set(made)
+        if found == set(made) or not page["pageInfo"]["hasNextPage"] or page["edges"][-1]["starredAt"] < min(made.values()):
+            return found, True
+        after = json.dumps(page["pageInfo"]["endCursor"])
+    return found, not made
+
+
+if not light:
+    own_star, all_stars = own_stars({r["name"]: r["createdAt"] for r in new if r["stargazerCount"]} | {r["repository"]["name"]: r["repository"]["createdAt"] for r in mine if r["repository"]["stargazerCount"] == 1})
+if not light and not too_many:
     pages = read([(i, None) for i in range(len(repos))])
-    gazers = {r["name"]: r["stargazers"]["nodes"] for (r,) in pages.values() if "stargazers" in r}
     pages = {i: p for i, p in pages.items() if not p[0]["isPrivate"] and not p[0]["isFork"] and p[0]["defaultBranchRef"]}
     first = {i: p[0]["defaultBranchRef"]["target"]["history"] for i, p in pages.items()}
     too_many = [repos[i][1] for i, h in first.items() if h["totalCount"] > REPO]
@@ -161,7 +170,6 @@ def commit_facts(commits):
 
 
 live = [d["date"] for d in days if d["contributionCount"]]
-own_star = {n for n, who in gazers.items() if u["login"] in [g["login"] for g in who]}
 
 
 def host(url):
@@ -186,7 +194,7 @@ json.dump({
     "first_active": live[0] if live else None,
     "website": next(([r["repository"]["name"], r["contributions"]["totalCount"]] for r in mine[:1] if is_website(r["repository"])), None),
 } | ({} if light else {
-    "new_repos_self_starred": sum(r["name"] in own_star for r in new),
+    "new_repos_self_starred": sum(r["name"] in own_star for r in new) if all_stars else 0,
     "own_star_only": [[r["repository"]["name"], r["contributions"]["totalCount"]] for r in mine if r["repository"]["stargazerCount"] == 1 and r["repository"]["name"] in own_star][:3],
     "too_many_commits": commits is None,
 }) | (commit_facts(commits) if commits is not None else {}), sys.stdout, indent=1, default=dict)
