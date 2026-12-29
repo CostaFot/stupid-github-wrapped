@@ -1,14 +1,15 @@
 # stupid-github-wrapped — agent notes
 
 Give it a public GitHub username, get a 2026 wrapped that takes the mick: tongue in
-cheek, memeable, made to be shared. The name is a placeholder. The site runs on this
-computer only so far.
+cheek, memeable, made to be shared. The name is a placeholder. The site is on Railway,
+behind a password.
 
 ## What matters
 
 - **The site doesn't go public until Costa has been through everything a user can see
   (COS-441).** While we work out how it looks and feels, AI-written is fine. The repo is
-  public since 29 December 2026, but the site gets no public URL until that issue is done.
+  public since 29 December 2026. The site has an address, but the password on it stays until
+  that issue is done.
 - **The share is an image that works on its own.** Someone scrolling past gets the joke
   without opening the site. "want yours?" is there for whoever does.
 - Public GitHub data only. Every number in a joke is real.
@@ -18,8 +19,8 @@ computer only so far.
 - `web/server.py`: the site, on http://localhost:8766. Plain Python, nothing to install; it
   needs `gh` logged in and `chromium`. `/` asks for a username, `/<username>` plays the
   report, `/<username>.png` is the share image. It runs `stats.py` once per person and keeps
-  the facts and the image in `web/data/` (gitignored). No refresh yet: delete the person's
-  .json there to ask GitHub again.
+  the facts and the image in `web/data/` (gitignored), or in the bucket on Railway. No
+  refresh yet: delete the person's .json there to ask GitHub again.
 - `web/scenes.js`: one drawing per joke line, by its number, all the same frog. A new line
   in `lines.md` needs a scene here too, or it gets the plain frog.
 - `web/app.js`: the username box, the report, and the share image, which is the last joke of
@@ -53,6 +54,20 @@ computer only so far.
   facts aren't there.
 - The drawings so far are our own. Whether to use Pepe or other memes is still open
   (COS-441).
+
+## Railway
+
+- https://wrapped-production-16df4159.up.railway.app, project `stupid-github-wrapped`, service
+  `wrapped`, in Europe. A push to `main` that touches `web/`, `draft/` or the `Dockerfile`
+  goes live by itself in about a minute. There is no staging.
+- The bucket is called `pages`. Its keys reach the service as references
+  (`${{pages.ACCESS_KEY_ID}}` and so on), so nobody has to copy them.
+- Costa sets two variables himself: `GH_TOKEN`, a GitHub token that can only read public
+  data, and `SITE_PASSWORD`. Without a password the site lets nobody in. Never print either.
+- To try the live site without the password, go through the inside door from the container:
+  `railway ssh --service wrapped -- python -c "..."` and open `http://127.0.0.1:8767/`. It's
+  there for our own Chromium and can't be reached from outside.
+- To try the container here: `podman build -t wrapped .`
 
 ## Board
 
