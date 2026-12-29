@@ -14,7 +14,7 @@ the saved facts on every visit, so an edit to lines.md shows up on reload.
 Only this computer can open it unless HOST says otherwise. GitHub is asked as whoever
 GH_TOKEN belongs to, or as whoever is logged in to gh.
 """
-import json, os, re, subprocess, sys, tempfile, threading, time
+import html, json, os, re, subprocess, sys, tempfile, threading, time
 from collections import defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -126,8 +126,10 @@ class Site(BaseHTTPRequestHandler):
         try:
             if path in FILES:
                 self.reply(200, FILES[path], (WEB / path[1:]).read_bytes())
-            elif path == "/" or re.fullmatch(rf"/(_card/)?{NAME}", path):
+            elif path == "/" or re.fullmatch(rf"/_card/{NAME}", path):
                 self.reply(200, "text/html", (WEB / "page.html").read_bytes())
+            elif m := re.fullmatch(rf"/({NAME})", path):
+                self.reply(200, "text/html", self.page(m[1]).encode())
             elif m := re.fullmatch(rf"/_api/({NAME})", path):
                 D, _ = facts(m[1])
                 self.reply(200, "application/json", json.dumps({"user": D["user"], "jokes": jokes.report(D)}).encode())
@@ -139,6 +141,20 @@ class Site(BaseHTTPRequestHandler):
             pass  # they left while it was being made; it's saved for next time
         except Sorry as e:
             self.reply(e.args[0], "application/json", json.dumps({"sorry": e.args[1]}).encode())
+
+    def page(self, name):
+        """page.html with this person's title and share image, which is what a chat shows when
+        the link is pasted. The address of the image has to be a whole one."""
+        site = html.escape(f"{self.headers.get('X-Forwarded-Proto', 'http')}://{self.headers.get('Host', '')}")
+        title = f"{name}’s stupid GitHub wrapped, 2026"  # the same as in app.js
+        return (WEB / "page.html").read_text().replace("<title>stupid GitHub wrapped</title>", f"""<title>{title}</title>
+<meta property="og:title" content="{title}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{site}/{name}">
+<meta property="og:image" content="{site}/{name}.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1350">
+<meta name="twitter:card" content="summary_large_image">""")
 
     def reply(self, status, kind, body):
         self.send_response(status)
