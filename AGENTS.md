@@ -2,14 +2,13 @@
 
 Give it a public GitHub username, get a 2026 wrapped that takes the mick: tongue in
 cheek, memeable, made to be shared. The name is a placeholder. The site is on Railway,
-behind a password.
+open to anyone who has the address.
 
 ## What matters
 
-- **The site doesn't go public until Costa has been through everything a user can see
-  (COS-441).** While we work out how it looks and feels, AI-written is fine. The repo is
-  public since 29 December 2026. The site has an address, but the password on it stays until
-  that issue is done.
+- **Don't share or announce the site until Costa has been through everything a user can see
+  (COS-441).** It has no password (his call, 29 December 2026) and tells search engines to stay
+  away. While we work out how it looks and feels, AI-written is fine. The repo is public too.
 - **The share is an image that works on its own.** Someone scrolling past gets the joke
   without opening the site. "want yours?" is there for whoever does.
 - Public GitHub data only. Every number in a joke is real.
@@ -62,11 +61,8 @@ behind a password.
   goes live by itself in about a minute. There is no staging.
 - The bucket is called `pages`. Its keys reach the service as references
   (`${{pages.ACCESS_KEY_ID}}` and so on), so nobody has to copy them.
-- Costa sets two variables himself: `GH_TOKEN`, a GitHub token that can only read public
-  data, and `SITE_PASSWORD`. Without a password the site lets nobody in. Never print either.
-- To try the live site without the password, go through the inside door from the container:
-  `railway ssh --service wrapped -- python -c "..."` and open `http://127.0.0.1:8767/`. It's
-  there for our own Chromium and can't be reached from outside.
+- Costa sets `GH_TOKEN` himself: a GitHub token that can only read public data. Without it the
+  site opens but can't make anyone new. Never print it.
 - To try the container here: `podman build -t wrapped .`
 
 ## Board

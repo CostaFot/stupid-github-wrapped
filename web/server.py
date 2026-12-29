@@ -11,10 +11,10 @@ Facts and images are saved in data/, or in the bucket called BUCKET if that's se
 no refresh yet: delete costafot.json there to ask GitHub again. The jokes are picked from
 the saved facts on every visit, so an edit to lines.md shows up on reload.
 
-Anywhere but this computer (HOST is set) it asks for SITE_PASSWORD, with any username, and
-lets nobody in when there isn't one. GitHub is asked as whoever GH_TOKEN belongs to.
+Only this computer can open it unless HOST says otherwise. GitHub is asked as whoever
+GH_TOKEN belongs to, or as whoever is logged in to gh.
 """
-import base64, binascii, hmac, json, os, re, subprocess, sys, tempfile, threading, time
+import json, os, re, subprocess, sys, tempfile, threading, time
 from collections import defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -26,8 +26,6 @@ import jokes
 
 HERE = "127.0.0.1"
 HOST, PORT = os.environ.get("HOST", HERE), int(os.environ.get("PORT", 8766))
-INSIDE = 8767  # the same site without the password, for our own Chromium. Never reachable from outside.
-PASSWORD = os.environ.get("SITE_PASSWORD", "")
 CHROMIUM = ["chromium", *os.environ.get("CHROMIUM_FLAGS", "").split()]
 # GitHub's own rule for a username. It has no dots or underscores, so page.html, x.png and
 # /_api/ can never be somebody.
@@ -112,7 +110,7 @@ def image(name):
         with drawing, tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             shot = Path(tmp) / "shot.png"
             subprocess.run([*CHROMIUM, "--headless=new", f"--user-data-dir={tmp}/profile", "--hide-scrollbars", "--force-device-scale-factor=2", "--window-size=1200,675",
-                            "--virtual-time-budget=6000", f"--screenshot={shot}", f"http://{HERE}:{INSIDE}/_card/{name}"], capture_output=True, timeout=60)
+                            "--virtual-time-budget=6000", f"--screenshot={shot}", f"http://{HERE}:{PORT}/_card/{name}"], capture_output=True, timeout=60)
             if not shot.exists():
                 raise Sorry(500, "image")
             content = shot.read_bytes()
@@ -121,32 +119,10 @@ def image(name):
 
 
 class Site(BaseHTTPRequestHandler):
-    locked = HOST != HERE
-
-    def let_in(self):
-        if not self.locked:
-            return True
-        if not PASSWORD:
-            self.reply(503, "text/plain", b"Locked: SITE_PASSWORD isn't set.")
-            return False
-        kind, _, sent = self.headers.get("Authorization", "").partition(" ")
-        if kind == "Basic":
-            try:
-                given = base64.b64decode(sent).partition(b":")[2]
-            except binascii.Error:
-                given = b""
-            if hmac.compare_digest(given, PASSWORD.encode()):
-                return True
-            time.sleep(1)  # makes guessing slow
-        self.reply(401, "text/plain", b"This one's locked for now.", {"WWW-Authenticate": 'Basic realm="wrapped", charset="UTF-8"'})
-        return False
-
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == "/_health":
             return self.reply(200, "text/plain", b"ok")
-        if not self.let_in():
-            return
         try:
             if path in FILES:
                 self.reply(200, FILES[path], (WEB / path[1:]).read_bytes())
@@ -164,14 +140,12 @@ class Site(BaseHTTPRequestHandler):
         except Sorry as e:
             self.reply(e.args[0], "application/json", json.dumps({"sorry": e.args[1]}).encode())
 
-    def reply(self, status, kind, body, headers={}):
+    def reply(self, status, kind, body):
         self.send_response(status)
         self.send_header("Content-Type", kind + ("" if kind == "image/png" else "; charset=utf-8"))
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-cache")
         self.send_header("X-Robots-Tag", "noindex")  # it swears at people by name, so keep it out of search
-        for name, value in headers.items():
-            self.send_header(name, value)
         self.end_headers()
         self.wfile.write(body)
 
@@ -179,11 +153,6 @@ class Site(BaseHTTPRequestHandler):
         pass
 
 
-class Inside(Site):
-    locked = False
-
-
 if __name__ == "__main__":
-    threading.Thread(target=ThreadingHTTPServer((HERE, INSIDE), Inside).serve_forever, daemon=True).start()
-    print(f"http://{'localhost' if HOST == HERE else HOST}:{PORT}" + (", locked" if Site.locked else ""), file=sys.stderr)
+    print(f"http://{'localhost' if HOST == HERE else HOST}:{PORT}", file=sys.stderr)
     ThreadingHTTPServer((HOST, PORT), Site).serve_forever()
