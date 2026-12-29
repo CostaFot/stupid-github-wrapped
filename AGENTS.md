@@ -1,8 +1,8 @@
 # stupid-github-wrapped — agent notes
 
 Give it a public GitHub username, get a 2026 wrapped that takes the mick: tongue in
-cheek, memeable, made to be shared. The name is a placeholder. There is no site yet, only
-drafts of the jokes and the share images.
+cheek, memeable, made to be shared. The name is a placeholder. The site runs on this
+computer only so far.
 
 ## What matters
 
@@ -15,6 +15,18 @@ drafts of the jokes and the share images.
 
 ## Layout
 
+- `web/server.py`: the site, on http://localhost:8766. Plain Python, nothing to install; it
+  needs `gh` logged in and `chromium`. `/` asks for a username, `/<username>` plays the
+  report, `/<username>.png` is the share image. It runs `stats.py` once per person and keeps
+  the facts and the image in `web/data/` (gitignored). No refresh yet: delete the person's
+  .json there to ask GitHub again.
+- `web/scenes.js`: one drawing per joke line, by its number, all the same frog. A new line
+  in `lines.md` needs a scene here too, or it gets the plain frog.
+- `web/app.js`: the username box, the report, and the share image, which is the last joke of
+  the report with the same drawing. The report opens as a sugary normal wrapped on purpose,
+  until the first punchline knocks it over.
+- `report()` in `draft/jokes.py`: the order the jokes play in, where each splits into setup
+  and punchline, and `BEST`, which decides the one that goes on the image.
 - `draft/stats.py USER > user.json`: the facts, from the GitHub API through the `gh`
   login, in about 8 seconds. Commits made by scheduled jobs are left out; commits made
   with an email that isn't on the account are kept, in the user's own repos.
@@ -29,7 +41,8 @@ drafts of the jokes and the share images.
   with. Use it instead of asking GitHub again.
 - `draft/cards/*.html`: one share image each, 1200×675. `draft/render.sh costafot.json`
   draws them all to `draft/out/` (gitignored) with headless Chromium.
-- The cards are still tied to Costa: his username is typed into all five, "stuff" and its
+- The cards are the first drafts, and the site doesn't use them. All but the poster are tied
+  to Costa: his username is typed into those five, "stuff" and its
   17 into the gallery, three repo names and epitaphs into the graveyard. Undoing that is
   COS-448, after the report.
 - Everyone shares one GitHub token with 5,000 calls an hour (no login, COS-447), so calls

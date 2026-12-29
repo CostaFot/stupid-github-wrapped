@@ -1,0 +1,84 @@
+:root { --ink: #1b1016; --cream: #fff3c4; --gold: #ffd52e; --bg: #f7b521; --fg: var(--ink); --hi: var(--cream) }
+.dark { --fg: var(--cream); --hi: var(--gold) }
+* { box-sizing: border-box; margin: 0 }
+[hidden] { display: none !important }
+html, body { height: 100% }
+body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--bg); color: var(--fg); font-family: "League Gothic", Impact, sans-serif; letter-spacing: .01em }
+
+/* The drawing sits on the bottom edge: under the words on a phone, beside them on a wide screen. */
+main { flex: 1; min-height: 0; position: relative; display: grid; grid-template: minmax(0, 1fr) min(46dvh, 100vw) / 100% }
+.say { min-height: 0; padding: 5vmin 5vmin 2vmin; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; line-height: 1.04 }
+.say b { font: 400 .84em/1 Shrikhand, serif; color: var(--hi); -webkit-text-stroke: .13em var(--ink); paint-order: stroke fill }
+.say p { text-wrap: balance }
+.say .snap b { overflow-wrap: anywhere }
+.punch { margin-top: .35em }
+.punch.wait { visibility: hidden }
+.draw { min-height: 0; position: relative }
+.draw svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+@media (min-aspect-ratio: 1/1) {
+  main { grid-template: 100% / minmax(0, 1.2fr) minmax(0, 1fr) }
+  .say { padding: 6vmin 2vmin 6vmin 7vmin }
+}
+
+/* bottom strip, the same as on the image */
+#bar { position: relative; z-index: 4; background: var(--ink); color: var(--cream); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; font-size: 24px; white-space: nowrap }
+#bar span { opacity: .8 }
+button, .button { font: inherit; letter-spacing: inherit; color: var(--ink); background: var(--gold); border: 4px solid #000; border-radius: 10px; padding: .22em .7em .28em; cursor: pointer; text-decoration: none; display: inline-block }
+button:hover, .button:hover { background: var(--cream) }
+button:active, .button:active { transform: translateY(3px) }
+#bar .quiet { background: none; color: inherit; border-color: transparent; padding-inline: .3em }
+#bar .quiet:disabled { opacity: .3; cursor: default }
+:focus-visible { outline: 4px solid #4aa8ff; outline-offset: 3px }
+
+/* the front door, and when something's wrong */
+h1 { font: 400 clamp(44px, 9.5vmin, 104px)/1 Shrikhand, serif; color: var(--cream); -webkit-text-stroke: .1em var(--ink); paint-order: stroke fill; text-shadow: .02em .02em #8d1519, .05em .06em #8d1519, .08em .1em #8d1519; letter-spacing: 0 }
+.lead { font-size: clamp(28px, 5vmin, 50px); margin: .5em 0 .6em }
+form { display: flex; flex-wrap: wrap; gap: 12px; font-size: clamp(28px, 4.4vmin, 42px) }
+input { font: inherit; letter-spacing: inherit; flex: 1 1 7em; min-width: 0; max-width: 11em; padding: .22em .5em .28em; border: 4px solid #000; border-radius: 10px; background: #fff; color: var(--ink) }
+.small { font-size: 22px; margin-top: 1em; opacity: .85 }
+
+/* the nice wrapped, before it falls off */
+.nice { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; text-align: center; gap: 22px; padding: 6vmin; color: #3b2a6b; letter-spacing: -.01em;
+  font: 500 clamp(18px, 2.6vmin, 26px)/1.4 Inter, system-ui, sans-serif; background: radial-gradient(circle at 15% 15%, #ffd6ec, transparent 45%), radial-gradient(circle at 85% 20%, #cfe3ff, transparent 45%), radial-gradient(circle at 70% 90%, #d9ffe9, transparent 50%), #f6f1ff }
+.nice strong { font-size: clamp(38px, 8.4vmin, 92px); font-weight: 800; line-height: 1.08; letter-spacing: -.035em; background: linear-gradient(90deg, #7c4dff, #ff5fa2); background-clip: text; -webkit-background-clip: text; color: transparent; overflow-wrap: anywhere }
+.nice strong span { color: #000 }
+.nice button { font-weight: 700; color: #fff; background: linear-gradient(90deg, #7c4dff, #ff5fa2); border: 0; border-radius: 99px; padding: .7em 1.6em; box-shadow: 0 10px 30px #7c4dff55 }
+.nice i { position: absolute; width: 12px; height: 7px; top: -20px; animation: confetti 3.4s linear infinite }
+.nice.gone { transform-origin: 0 100%; animation: drop .9s cubic-bezier(.5, 0, .9, .5) forwards; pointer-events: none }
+.spin { width: 54px; height: 54px; border-radius: 50%; border: 6px solid #7c4dff33; border-top-color: #7c4dff; animation: turn 1s linear infinite }
+
+/* the verdict */
+.verdict { grid-column: 1 / -1; grid-row: 1 / -1; min-height: 0; overflow: auto; padding: 4vmin; display: grid; justify-items: center; align-content: safe center; gap: 18px; text-align: center }
+.verdict h1 { font-size: clamp(38px, 8vmin, 84px) }
+.verdict p { font-size: clamp(26px, 4vmin, 38px) }
+.verdict img { width: min(100%, 92dvh, 900px); aspect-ratio: 16 / 9; border: 6px solid #000; border-radius: 6px; background: var(--ink); display: block }
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; font-size: 28px }
+
+.pay { position: absolute; z-index: 3; left: 16px; bottom: 14px; font-size: 30px; white-space: nowrap }
+.respect { position: absolute; z-index: 3; bottom: 10%; font: 400 90px/1 Shrikhand, serif; color: var(--cream); -webkit-text-stroke: .1em var(--ink); paint-order: stroke fill; pointer-events: none; animation: rise 1.6s ease-out forwards }
+
+/* the share image: 1200x675, drawn by server.py */
+.card main { grid-template: 100% / 640px 560px }
+.card .say { padding: 34px 24px 26px 52px }
+.card #bar { height: 58px; padding: 0 40px; font-size: 30px; letter-spacing: .03em }
+.card #bar span { opacity: 1 }
+
+.blink { opacity: 0; animation: blink 3.2s steps(1) infinite }
+.card .blink { animation: none }
+.jolt { animation: jolt .4s steps(5) }
+.arrive { animation: arrive .35s steps(5) }
+.siren { animation: siren .7s steps(1) infinite }
+.siren.other { animation-delay: -.35s }
+.card .siren { animation: none }
+@keyframes blink { 40%, 46%, 54%, 60% { opacity: 1 } 43%, 50%, 57%, 63% { opacity: 0 } }
+@keyframes jolt { 0% { transform: scale(1.22) rotate(-4deg) } 25% { transform: translate(-3%, 2%) rotate(3deg) scale(1.12) } 50% { transform: translate(3%, 0) rotate(-2deg) scale(1.06) } }
+@keyframes arrive { from { transform: translateY(60%) } }
+@keyframes siren { 50% { opacity: .12 } }
+@keyframes confetti { to { transform: translateY(112vh) rotate(720deg) } }
+@keyframes drop { 25% { transform: rotate(7deg) } 40% { transform: rotate(5deg) } to { transform: rotate(24deg) translateY(150vh) } }
+@keyframes turn { to { transform: rotate(1turn) } }
+@keyframes rise { to { transform: translateY(-60vh) rotate(14deg); opacity: 0 } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation-duration: .01ms !important; animation-iteration-count: 1 !important }
+  .nice i, .respect { display: none }
+}

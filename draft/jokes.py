@@ -6,9 +6,9 @@
     ./jokes.py costafot.json --clean   safe for work
 
 The words live in lines.md: edit them there, and mark a line "kill" to stop it firing.
-Here is only when each one fires and what goes in its { }.
+Here is only when each one fires, what goes in its { }, and the order the site plays them in.
 """
-import json, random, re, sys
+import json, random, re, string, sys
 from datetime import date
 from pathlib import Path
 
@@ -25,7 +25,7 @@ def day(iso, weekday=False):
     return f"{d:%A}" if weekday else f"{d.day} {d:%B}"
 
 
-def fits(D):
+def fits(D, rng=random):
     """{line number: what goes in its { }}, for the lines that are true of this person."""
     year, total, new = D["days_so_far"], D["contributions"], D["new_repos"]
     out = {}
@@ -43,7 +43,7 @@ def fits(D):
     own = D.get("own_star_only")
     add(26, own and own[0][1] >= 50, commits=lambda: count(own[0][1], "commit"), repo=lambda: own[0][0])
     dead = D["one_day_wonders"]
-    add(27, len(dead) >= 3, dead=lambda: len(dead), pick=lambda: random.choice(dead))
+    add(27, len(dead) >= 3, dead=lambda: len(dead), pick=lambda: rng.choice(dead))
     if 27 in out:
         repo = out[27].pop("pick")
         out[27] |= {"repo": repo[0], "date": day(repo[1])}
@@ -79,6 +79,7 @@ def fits(D):
         add(31, read >= 100 and D["nine_to_noon"] < read / 20, commits=lambda: count(D["nine_to_noon"], "commit"))
         add(32, m["mention_readme"] >= 10 and m["mention_readme"] > m["say_fix"], readme=lambda: count(m["mention_readme"], "commit"), fix=lambda: f"{m['say_fix']} that say" + "s" * (m["say_fix"] == 1))
         add(36, D["juggled"] and len(D["juggled"][1]) >= 5, date=lambda: day(D["juggled"][0]), repos=lambda: len(D["juggled"][1]))
+    add(49, not out, total=lambda: count(total, "contribution"))
     return out
 
 
@@ -86,6 +87,43 @@ def lines(path=Path(__file__).with_name("lines.md")):
     """{number: (line, clean line)} for the lines in lines.md that aren't killed."""
     rows = [[c.strip() for c in row.strip("|\n").split("|")] for row in path.open() if re.match(r"\| \d+ \|", row)]
     return {int(r[0]): (r[3], r[3] if r[4] == "same" else r[4]) for r in rows if len(r) == 6 and r[5] != "kill"}
+
+
+TOTALS = (40, 43, 44, 45, 49)
+# Best first: the first one that fits someone goes on their image. A first guess.
+BEST = (26, 33, 28, 30, 39, 25, 27, 41, 43, 48, 31, 36, 37, 29, 32, 38, 34, 47, 45, 46, 42, 35, 24, 44, 23, 40, 49)
+
+
+def split(line, values):
+    """A line as (setup, punchline), each a list of [text, is it one of their facts]. The
+    setup is the first sentence. Only our own words are searched for where it ends, since
+    a commit message can have a full stop in it."""
+    setup, punch = [], []
+    now = setup
+    for words, name, _, _ in string.Formatter().parse(line):
+        end = re.search(r'[.?!]"?\s', words) if now is setup else None
+        if end:
+            setup.append([words[:end.end()].rstrip(), False])
+            words, now = words[end.end():], punch
+        if words.startswith("%") and now and now[-1][1]:
+            now[-1][0], words = now[-1][0] + "%", words[1:]
+        if words:
+            now.append([words, False])
+        if name:
+            now.append([str(values[name]), True])
+    return setup, punch
+
+
+def report(D):
+    """Every joke that fits, in the order the site plays them: how much they did, then the
+    rest shuffled, then the one that goes on their image. Always the same for the same facts."""
+    rng = random.Random(D["user"])
+    text, found = lines(), fits(D, rng)
+    chosen = [n for n in found if n in text]
+    last = next((n for n in BEST if n in chosen), None)
+    rng.shuffle(chosen)
+    chosen.sort(key=lambda n: (n == last, n not in TOTALS))
+    return [dict(zip(("n", "setup", "punch"), (n, *split(text[n][0], found[n])))) for n in chosen]
 
 
 if __name__ == "__main__":

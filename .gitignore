@@ -4,3 +4,4 @@ node_modules/
 __pycache__/
 .venv/
 draft/out/
+web/data/

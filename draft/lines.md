@@ -11,7 +11,8 @@ out for clean mode. When a line fires is decided in `jokes.py`; the numbers are 
 guesses.
 
 23 to 42 are the first batch again, over the top and sweary (22 December). 43 to 48 are new,
-for people the others miss: nothing all year, hardly anything, far too much.
+for people the others miss: nothing all year, hardly anything, far too much. 49 is so that
+nobody gets an empty report, and has no verdict yet.
 
 | # | Was | Fires when | Line | Clean | Verdict |
 |---|---|---|---|---|---|
@@ -41,6 +42,7 @@ for people the others miss: nothing all year, hardly anything, far too much.
 | 46 |  | 1,000+ followers | {followers} followers. They all watched you do this and nobody called a doctor. | same | keep |
 | 47 |  | 30+ days without a contribution | You vanished for {silence} days. Your repos had already split up your stuff. | same | keep |
 | 48 |  | account 10+ years old, 50 contributions or fewer | This account is {years} years old. If it was a dog, we'd be having a very hard conversation. | same | keep |
+| 49 |  | nothing else fits | {total}. We read everything and couldn't find one thing to take the piss out of. Is this a witness protection thing? | {total}. We read everything and couldn't find one thing to laugh at. Is this a witness protection thing? |  |
 
 ## First batch: too polite
 
