@@ -6,9 +6,9 @@ computer only so far.
 
 ## What matters
 
-- **Nothing a user can see goes public until Costa has been through it (COS-441).** While
-  we work out how it looks and feels, AI-written is fine. The repo stays private and
-  nothing gets a public URL until that issue is done.
+- **The site doesn't go public until Costa has been through everything a user can see
+  (COS-441).** While we work out how it looks and feels, AI-written is fine. The repo is
+  public since 29 December 2026, but the site gets no public URL until that issue is done.
 - **The share is an image that works on its own.** Someone scrolling past gets the joke
   without opening the site. "want yours?" is there for whoever does.
 - Public GitHub data only. Every number in a joke is real.
