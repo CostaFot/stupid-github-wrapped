@@ -1,0 +1,7 @@
+*
+!draft
+!web
+draft/out
+draft/cards
+web/data
+**/__pycache__
